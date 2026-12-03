@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+/* Design tokens. Light by default; `.dark` on <html> follows the Office theme. */
+@theme {
+  --color-canvas: #fbfaf8;
+  --color-surface: #ffffff;
+  --color-subtle: #f2f0ec;
+  --color-line: #e4e1db;
+  --color-ink: #1f1e1c;
+  --color-muted: #6b6862;
+  --color-accent: #3b5bdb;
+  --color-accent-ink: #ffffff;
+  --font-sans: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  .dark {
+    --color-canvas: #1d1d1b;
+    --color-surface: #262624;
+    --color-subtle: #30302d;
+    --color-line: #3d3d39;
+    --color-ink: #ecebe7;
+    --color-muted: #a3a19b;
+    --color-accent: #7c94f5;
+    --color-accent-ink: #11131a;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans text-[13px] antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "office-sidebar",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Open-source AI sidebar for Microsoft Excel, Word and PowerPoint.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@11.3.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @office-sidebar/addin dev",
+    "build": "pnpm -r --if-present build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "check": "pnpm typecheck && pnpm lint && pnpm test",
+    "validate": "pnpm --filter @office-sidebar/addin validate",
+    "certs": "office-addin-dev-certs install",
+    "start:excel": "pnpm --filter @office-sidebar/addin start:excel",
+    "start:word": "pnpm --filter @office-sidebar/addin start:word",
+    "start:ppt": "pnpm --filter @office-sidebar/addin start:ppt",
+    "stop": "pnpm --filter @office-sidebar/addin stop",
+    "bridge:serve": "pnpm --filter @office-sidebar/bridge serve",
+    "bridge": "pnpm --filter @office-sidebar/bridge cli"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@types/node": "26.6.11",
+    "happy-dom": "21.0.4",
+    "office-addin-dev-certs": "3.0.1",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

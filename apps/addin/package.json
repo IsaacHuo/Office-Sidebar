@@ -1,0 +1,38 @@
+{
+  "name": "@office-sidebar/addin",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json",
+    "icons": "node scripts/make-icons.mjs",
+    "validate": "office-addin-manifest validate manifest.xml",
+    "start:excel": "office-addin-debugging start manifest.xml desktop --app excel --dev-server \"pnpm dev\" --dev-server-port 3000",
+    "start:word": "office-addin-debugging start manifest.xml desktop --app word --dev-server \"pnpm dev\" --dev-server-port 3000",
+    "start:ppt": "office-addin-debugging start manifest.xml desktop --app powerpoint --dev-server \"pnpm dev\" --dev-server-port 3000",
+    "stop": "office-addin-debugging stop manifest.xml desktop"
+  },
+  "dependencies": {
+    "@office-sidebar/bridge": "workspace:*",
+    "@office-sidebar/sdk": "workspace:*",
+    "lucide-react": "1.84.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@types/office-js": "1.0.618",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "office-addin-debugging": "7.0.1",
+    "office-addin-dev-certs": "3.0.1",
+    "office-addin-manifest": "3.0.1",
+    "tailwindcss": "4.3.5",
+    "vite": "8.4.1"
+  }
+}

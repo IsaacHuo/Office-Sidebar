@@ -1,0 +1,29 @@
+{
+  "name": "@office-sidebar/bridge",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Dev-only RPC bridge: lets a local CLI (or a coding agent) talk to the live task pane.",
+  "exports": {
+    ".": "./src/protocol.ts",
+    "./client": "./src/client.ts",
+    "./server": "./src/server.ts",
+    "./token": "./src/token.ts"
+  },
+  "bin": {
+    "office-sidebar-bridge": "./bin/office-sidebar-bridge.mjs"
+  },
+  "scripts": {
+    "serve": "tsx src/cli.ts serve",
+    "cli": "tsx src/cli.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "tsx": "4.23.15",
+    "ws": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/ws": "8.18.2"
+  }
+}

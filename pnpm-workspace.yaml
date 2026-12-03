@@ -1,0 +1,11 @@
+packages:
+  - "packages/*"
+  - "apps/*"
+
+# Only esbuild (used by tsx) may run its install script. The others come in via
+# office-addin-debugging's toolkit and are not needed for sideloading.
+allowBuilds:
+  esbuild: true
+  "@azure/msal-node-extensions": false
+  "@microsoft/m365agentstoolkit-cli": false
+  keytar: false
