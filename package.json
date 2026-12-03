@@ -18,7 +18,7 @@
     "test": "vitest run",
     "check": "pnpm typecheck && pnpm lint && pnpm test",
     "validate": "pnpm --filter @office-sidebar/addin validate",
-    "certs": "office-addin-dev-certs install",
+    "certs": "node scripts/certs.mjs",
     "start:excel": "pnpm --filter @office-sidebar/addin start:excel",
     "start:word": "pnpm --filter @office-sidebar/addin start:word",
     "start:ppt": "pnpm --filter @office-sidebar/addin start:ppt",
